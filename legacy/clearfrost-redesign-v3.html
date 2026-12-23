@@ -1,0 +1,61 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clearfrost | Kristalhelder ijs voor horeca</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0b1b22;--soft:#f2f4f5;--tint:#dcf2f9;--line:#dde5e8;--acc:#007ea7}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#081116;--ink:#eaf6fa;--soft:#101d24;--tint:#0e2c38;--line:#25404b;--acc:#4cc9ee}}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font:15px/1.65 Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.1}h2{font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.2;margin-bottom:14px}em{font-style:normal;color:var(--acc)}a{color:inherit}img,video{max-width:100%}
+.w{padding-left:max(20px,calc(50% - 540px));padding-right:max(20px,calc(50% - 540px))}section{padding-top:64px;padding-bottom:64px}.c{text-align:center}.soft{background:var(--soft)}
+header{position:relative;min-height:600px;color:#fff;background:#04141b;overflow:hidden;padding-bottom:90px}
+header>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}header:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#04141bee,#04141b22)}header>:not(video){position:relative;z-index:1}
+nav{display:flex;gap:22px;align-items:center;padding:18px 0 80px}nav img{height:28px;filter:brightness(0) invert(1);margin-right:auto}nav a{text-decoration:none}
+.btn{display:inline-block;background:var(--acc);color:#fff;border:1px solid var(--acc);border-radius:8px;padding:9px 20px;text-decoration:none;font:600 14px Poppins,sans-serif;cursor:pointer}.line{background:none;color:inherit;border-color:currentColor}
+.search{display:flex;max-width:540px;background:#fff;border-radius:10px;padding:6px;margin:26px 0 18px}.search input{flex:1;min-width:0;border:0;outline:0;font:inherit;padding:0 10px;background:#fff;color:#0b1b22}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{background:#ffffff1f;border:1px solid #fff8;color:#fff;border-radius:8px;padding:6px 14px;font:inherit;cursor:pointer}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;max-width:640px;margin:-44px auto 40px;padding:0 20px;position:relative;z-index:2}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px;text-decoration:none;box-shadow:0 8px 24px #0001;transition:translate .2s}a.card:hover{translate:0 -6px}
+.band{background:linear-gradient(115deg,#04141b 35%,#0a6c8c 65%,#04141b);color:#fff;text-align:center}
+.stats,.six{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.stats div{background:#ffffff1a;border-radius:12px;padding:18px}.stats b{display:block;font-size:1.8rem}
+.six{margin-top:24px;text-align:center}.six .card{font-size:13px}
+.big{width:100%;max-width:760px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;margin:0 auto 40px}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;align-items:flex-start;padding:20px 0}.track .card{flex:0 0 300px;scroll-snap-align:start;text-align:left}.track img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:48px;align-items:center}.split.rev>:first-child{order:2}@media(max-width:820px){.split.rev>:first-child{order:0}nav a:not(.btn){display:none}}
+.pic{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;box-shadow:0 16px 40px #0003}li{margin:10px 0}ul{padding-left:18px}
+.dark{background:#020608;color:#fff;text-align:center}.dark em{color:#4cc9ee}.dark p{max-width:640px;margin:auto}
+.panel{background:var(--tint);border-radius:18px;padding:34px}
+footer{background:#000;color:#fff;padding-top:48px;padding-bottom:32px}
+:focus-visible{outline:3px solid #4cc9ee}
+</style></head><body>
+<header class="w">
+<video autoplay muted loop playsinline src="https://clearfrost.nl/assets/media/opt/4c579194dd451e3c3706.mp4?v=956926"></video>
+<nav><img src="https://clearfrost.nl/assets/media/opt/27a17c82a1d23ab03c1f.svg?v=956920" alt="Clearfrost"><a href="#assortiment">Assortiment</a><a href="https://clearfrost.nl/contact">Contact</a><a class="btn line" href="https://clearfrost.nl/account">Account</a></nav>
+<h1>Kristalhelder ijs,<br>gemaakt in Nederland</h1><p>Voor bars, hotels, restaurants en events.</p>
+<form class="search" id="form"><input id="q" list="opts" placeholder="Welk ijs zoek je?" aria-label="Zoek in het assortiment"><datalist id="opts"></datalist><button class="btn">Zoek</button></form>
+<div class="chips" id="chips"></div>
+</header>
+<div class="duo" id="assortiment"><a class="card" href="https://clearfrost.nl/samplebox"><b>Gratis samplebox</b><br>Test het ijs in je eigen glaswerk.</a><a class="card" href="https://clearfrost.nl/ice/maatwerk"><b>Maatwerk</b><br>Op maat van jouw cocktailglas.</a></div>
+<div class="w"><div class="band" style="border-radius:14px;padding:32px 20px"><h2>Precisie in iedere serve</h2><div class="stats"><div><b>8</b>staps omgekeerde osmose</div><div><b>3×</b>trager smelten (tot)</div><div><b>±0,5</b>mm marge</div><div><b>−18°</b>vriestransport</div></div></div><div class="six" id="six"></div></div>
+<section class="w c"><video class="big" controls preload="metadata" src="https://cdn.clearfrost.nl/video/8467492809.mp4"></video><h2><em>Meer dan bevroren water:</em><br>koud langer, minder verdunning.</h2></section>
+<section class="w c soft"><h2>Wat zeggen onze <em>klanten?</em></h2><div class="track" id="track"></div><button class="btn line" data-d="-1" aria-label="Vorige">‹</button> <button class="btn line" data-d="1" aria-label="Volgende">›</button></section>
+<section class="w split"><div><h2><em>Samplebox:</em><br>eerst zien, dan bestellen</h2><ul><li>Ervaar helderheid, afwerking en formaten.</li><li>Ontdek welke maat bij de serve past.</li></ul></div><img class="pic" src="https://clearfrost.nl/assets/media/opt/046a4f8108b58d32008c.webp?v=956909" alt="Clearfrost samplebox"></section>
+<section class="w split rev soft"><div><h2><em>Directioneel vriezen</em> voor helder ijs</h2><ul><li>Langzaam vanuit één richting gevroren.</li><li>Lucht en onzuiverheden worden uit het ijs geduwd.</li></ul></div><video class="pic" autoplay muted loop playsinline src="https://clearfrost.nl/assets/media/opt/32e6bf452081d933d897.mp4?v=956922"></video></section>
+<section class="w split"><div><h2><em>Precies passend</em> in het glas</h2><ul><li>Cubes van 5×5×5 tot 5×5×8 cm.</li><li>Sticks van 4×4×10 tot 4×4×13 cm.</li><li>Balls van Ø 55 en Ø 60 mm.</li></ul></div><img class="pic" src="https://clearfrost.nl/assets/media/opt/b19138f9a6eb3452ab77.webp?v=956957" alt="Clearfrost ijs detail"></section>
+<section class="w dark"><h2><em>Op tijd geleverd,</em> direct uit je vriezer</h2><p>Meestal binnen 2 tot 3 werkdagen via vriestransport in Nederland en België. Logo-ijs 3 tot 4 werkdagen na akkoord.</p></section>
+<section class="w split" style="background:var(--tint)"><div><h2><em>Jouw logo</em> in kristalhelder ijs</h2><p>Gegraveerd of gestempeld in cubes en sticks.</p><p><a class="btn" href="https://clearfrost.nl/ice/logo">Bekijk logo-ijs</a></p></div><img class="pic" src="https://clearfrost.nl/assets/media/opt/19852f40ec6f7834aace.webp?v=956915" alt="Clearfrost ijs"></section>
+<section class="w"><div class="panel"><h2>Veelgestelde <em>vragen</em></h2>
+<details><summary>Wat is het verschil met gewoon ijs?</summary><p>Ons ijs is directioneel gevroren: kristalhelder, smaakneutraal en het smelt tot 3× langzamer.</p></details>
+<details><summary>Hoe bewaar ik het ijs?</summary><p>Op −18 °C of kouder. Haal het 2 tot 3 minuten van tevoren uit de vriezer.</p></details>
+<details><summary>Wat is de minimale bestelling?</summary><p>1 doos per formaat. Voor maatwerk kan dit variëren.</p></details></div></section>
+<section class="w band"><h2>Welk ijs wil jij serveren?</h2><p><a class="btn" href="https://clearfrost.nl/bestellen">Bestellen</a> <a class="btn line" href="https://clearfrost.nl/samplebox">Gratis samplebox</a></p></section>
+<footer class="w"><h2>Neem contact op!</h2><p><a href="tel:+31852502005">085 250 2005</a><br><a href="https://wa.me/31852502005">WhatsApp</a><br><a href="https://instagram.com/clearfrostice">@clearfrostice</a></p><p><br>'s-Gravenweg 322-E, Nieuwerkerk aan den IJssel<br><a href="https://clearfrost.nl/privacy">Privacy</a> | <a href="https://clearfrost.nl/voorwaarden">Voorwaarden</a></p></footer>
+<script>
+const $=i=>document.getElementById(i),U="https://clearfrost.nl/",names=["Cubes","Sticks","Balls","Logo","Specials","Maatwerk","Stempels","Sculpturen","Hoshizaki","Droogijs"];
+names.forEach(n=>$("opts").append(new Option(n)));
+names.slice(0,6).forEach(n=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>location.href=U+"ice/"+n.toLowerCase();$("chips").append(b)});
+$("form").onsubmit=e=>{e.preventDefault();const v=$("q").value.trim().toLowerCase(),n=v&&names.find(n=>n.toLowerCase().startsWith(v));location.href=U+"ice"+(n?"/"+n.toLowerCase():"")};
+[["Cubes","Voor cocktails en rocks"],["Sticks","Voor highballs en Collins"],["Balls","Voor whisky en korte drankjes"],["Sculpturen","Voor events en openingen"],["Hoshizaki","20 kg in tempex"],["Droogijs","Per 5 of 10 kg"]].forEach(([n,t])=>$("six").insertAdjacentHTML("beforeend",`<a class="card" href="${U}ice/${n.toLowerCase()}"><b>${n}</b><br>${t}</a>`));
+const M=U+"assets/media/";
+[["Edward","The Rumah, Rotterdam","opt/8ad7fc9214b33f7eb0eb.webp","Het ijs ziet er goed uit in het glas en de kwaliteit is constant. Precies wat we nodig hebben voor de bar."],["Ismail","The Stockroom, Groningen","opt/f61140c2eec84a11d0b1.webp","Fijn contact en ze denken goed mee. Het ijs wordt netjes geleverd en ziet er altijd goed uit."],["Sumeet","Sumventure, Utrecht","opt/845c632c57b97ed200a8.webp","Goede kwaliteit en een fijne service. Bestellen is makkelijk en de afspraken worden gewoon nagekomen."],["Rick","Bar Break, Rotterdam","opt/6abe9148dea69718aed5.webp","De maten kloppen en de levering gaat altijd netjes. Als we iets nodig hebben, is het snel geregeld."],["Batu","Bar.Tu Cocktails, Antwerpen","review-avatar-7cw6pkk.webp","De kwaliteit is altijd goed en de levering verloopt soepel. We weten precies waar we aan toe zijn."]].forEach(([n,p,i,q])=>$("track").insertAdjacentHTML("beforeend",`<div class="card"><img src="${M+i}" alt=""><p><b>${n}</b><br><small>${p}</small></p><p>“${q}”</p></div>`));
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>$("track").scrollBy({left:318*b.dataset.d,behavior:"smooth"}));
+</script></body></html>
