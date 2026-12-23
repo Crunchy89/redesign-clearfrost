@@ -650,7 +650,7 @@ const PAGE_SET_2 = {
     },
     blocks: [
       { type: 'cards', eyebrow: 'Klassiekers', title: 'Per cocktail het juiste <em>ijs</em>',
-        lead: 'Per cocktail vind je het aanbevolen glas, een passende ijsmaat en waarom die vorm werkt. Minder gokken achter de bar, meer dezelfde serve.', cols: 3, items: [
+        lead: 'Per cocktail vind je het aanbevolen glas, een passende ijsmaat en waarom die vorm werkt. Minder gokken achter de bar, meer dezelfde serve.', cols: 3, honeycomb: true, items: [
           { title: 'Old Fashioned', text: 'Bourbon of rye, bitters en suiker. Serveer op één grote heldere cube.', href: '#/ice/cubes', linkLabel: 'Passend ijs bekijken', image: A.oldFashioned, tag: 'Cubes' },
           { title: 'Gin & Tonic', text: 'Gin, tonic en citrus. Een lange stick houdt de highball strak en koud.', href: '#/ice/sticks', linkLabel: 'Passend ijs bekijken', image: A.ginTonic, tag: 'Sticks' },
           { title: 'Whiskey Sour', text: 'Bourbon, vers citroensap en suikersiroop. Na het shaken over helder ijs.', href: '#/ice/cubes', linkLabel: 'Passend ijs bekijken', image: A.whiskeySour, tag: 'Cubes' },

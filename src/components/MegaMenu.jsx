@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { NAV } from '../data/nav.js';
 import { routeOf, routeUrl } from '../lib/routes.js';
-import { isRouteActive } from './Header.jsx';
+import { NAV_LINKS, isRouteActive } from './Header.jsx';
 import Button from './Button.jsx';
 import Icon from './Icon.jsx';
 
@@ -61,6 +61,22 @@ export default function MegaMenu({ open, path, onClose }) {
             <Icon name="close" size={18} />
           </button>
         </div>
+        <nav className="mega-main" aria-label="Hoofdmenu">
+          {NAV_LINKS.map((item) => {
+            const active = isRouteActive(item.route, path);
+            return (
+              <a
+                key={item.route}
+                href={item.href}
+                data-route={item.route}
+                className={active ? 'is-active' : undefined}
+                aria-current={active ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
         <div className="mega-grid" id="mega-grid">
           {NAV.map((group) => (
             <div className="mega-col" key={group.title}>

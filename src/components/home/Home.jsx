@@ -241,9 +241,9 @@ function HomeContact() {
             <h2 className="display">Direct in <em>contact</em>.</h2>
             <p>Bel, mail of stuur een WhatsApp-bericht. We reageren meestal binnen één werkdag.</p>
             <div className="hero-actions">
-              <Button href="tel:+31852502005" icon="phone">Bel 085 250 2005</Button>
-              <Button href="mailto:info@clearfrost.nl" variant="ghost" icon="mail">info@clearfrost.nl</Button>
-              <Button href="https://wa.me/31852502005" variant="ghost" icon="whatsapp">WhatsApp</Button>
+              <Button href="tel:+31852502005" icon="phone" className="btn-icon-only" aria-label="Bel Clearfrost: 085 250 2005" title="Bel 085 250 2005" />
+              <Button href="mailto:info@clearfrost.nl" variant="ghost" icon="mail" className="btn-icon-only" aria-label="Mail info@clearfrost.nl" title="info@clearfrost.nl" />
+              <Button href="https://wa.me/31852502005" variant="ghost" icon="whatsapp" className="btn-icon-only" aria-label="WhatsApp Clearfrost" title="WhatsApp" />
             </div>
           </div>
           <div className="contact-stack reveal">

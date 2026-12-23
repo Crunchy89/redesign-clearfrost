@@ -59,10 +59,45 @@ export function CardsBlock(b) {
   const cols = b.cols || 3;
   const items = b.items || [];
   const hasImg = items.some((item) => item.image);
+  // Honeycomb layout: 2 cells on top, 3 in the middle, 2 on the bottom.
+  const honeyRows = b.honeycomb && hasImg
+    ? [items.slice(0, 2), items.slice(2, 5), items.slice(5, 7)].filter((row) => row.length)
+    : null;
 
   return (
     <Section alt={b.alt}>
       <SectionHead {...b} />
+      {honeyRows ? (
+        <div className="honeycomb">
+          {honeyRows.map((row, r) => (
+            <div className={`honey-row honey-row-${row.length}`} key={r}>
+              {row.map((item, i) => {
+                const Tag = item.href ? 'a' : 'article';
+                const linkProps = item.href
+                  ? { href: routeUrl(item.href), ...(isExternal(item.href) ? { target: '_blank', rel: 'noopener' } : {}) }
+                  : {};
+                return (
+                  <Tag key={i} className="pcard honey-cell reveal" {...linkProps}>
+                    <div className="honey-frame">
+                      <div className="honey-face">
+                        <div className="honey-media">
+                          <img src={item.image} alt={item.alt || item.title} loading="lazy" width="600" height="375" />
+                        </div>
+                        {item.tag ? <span className="honey-tag">{item.tag}</span> : null}
+                        <div className="honey-body">
+                          <h3>{item.title}</h3>
+                          {item.text ? <p>{item.text}</p> : null}
+                          {item.href ? <span className="honey-more">{item.linkLabel || 'Meer bekijken'}</span> : null}
+                        </div>
+                      </div>
+                    </div>
+                  </Tag>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      ) : (
       <div className={`grid cols-${cols}`}>
         {items.map((item, i) => {
           const Tag = item.href ? 'a' : 'article';
@@ -98,6 +133,7 @@ export function CardsBlock(b) {
           );
         })}
       </div>
+      )}
       {b.note ? <Rich as="p" className="price-note" html={b.note} /> : null}
     </Section>
   );

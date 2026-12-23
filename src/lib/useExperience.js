@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
-// Site-wide motion layer: first-visit intro, cursor glow, magnetic primary buttons
-// and the pointer spotlight on cards. All of it rests when the user asks for less motion.
+// Site-wide motion layer: first-visit intro, cursor glow and the pointer
+// spotlight on cards. All of it rests when the user asks for less motion.
 export default function useExperience() {
   useEffect(() => {
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,7 +35,7 @@ export default function useExperience() {
     glow.setAttribute('aria-hidden', 'true');
     document.body.appendChild(glow);
 
-    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, mag = null;
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
     const tick = () => {
       cx += (tx - cx) * 0.16;
       cy += (ty - cy) * 0.16;
@@ -49,22 +49,6 @@ export default function useExperience() {
       glow.classList.add('is-on');
       glow.classList.toggle('is-hot', !!(e.target.closest && e.target.closest('a, button, summary, .chip, input, select, textarea')));
       if (!raf) raf = requestAnimationFrame(tick);
-
-      /* magnetic primary buttons */
-      const btn = e.target.closest ? e.target.closest('.btn-primary') : null;
-      if (mag && mag !== btn) {
-        mag.style.removeProperty('--mag-x');
-        mag.style.removeProperty('--mag-y');
-        mag = null;
-      }
-      if (btn) {
-        mag = btn;
-        const r = btn.getBoundingClientRect();
-        const dx = Math.max(-5, Math.min(5, (e.clientX - (r.left + r.width / 2)) * 0.12));
-        const dy = Math.max(-4, Math.min(4, (e.clientY - (r.top + r.height / 2)) * 0.12));
-        btn.style.setProperty('--mag-x', `${dx.toFixed(1)}px`);
-        btn.style.setProperty('--mag-y', `${dy.toFixed(1)}px`);
-      }
 
       /* spotlight on cards */
       const card = e.target.closest ? e.target.closest('.pcard, .card, .quote, .team-card, .rcard') : null;

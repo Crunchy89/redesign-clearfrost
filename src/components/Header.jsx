@@ -1,7 +1,7 @@
 import Button from './Button.jsx';
 import Icon from './Icon.jsx';
 
-const NAV_LINKS = [
+export const NAV_LINKS = [
   { label: 'Home', href: '/', route: '/' },
   { label: 'Assortiment', href: '/ice/', route: '/ice' },
   { label: 'Over ons', href: '/over-ons/', route: '/over-ons' },

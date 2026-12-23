@@ -56,8 +56,8 @@ export default function Footer() {
             <p>Kristalhelder ijs voor bars, hotels, restaurants en events. Handgemaakt in Nederland, gekoeld geleverd in Nederland en België.</p>
             <div className="footer-social">
               {SOCIALS.map((social) => (
-                <a key={social.label} href={social.href} target="_blank" rel="noopener">
-                  <span className="btn-ico" aria-hidden="true"><Icon name={social.icon} size={16} /></span>{social.label}
+                <a key={social.label} href={social.href} target="_blank" rel="noopener" aria-label={social.label} title={social.label}>
+                  <span className="btn-ico" aria-hidden="true"><Icon name={social.icon} size={18} /></span>
                 </a>
               ))}
             </div>
