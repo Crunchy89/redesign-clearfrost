@@ -52,20 +52,20 @@ export default function Header({ path, scrolled, menuOpen, onToggleMenu, onToggl
             <Icon name="sun" size={18} className="icon-sun" />
             <Icon name="moon" size={18} className="icon-moon" />
           </button>
-          <a className="header-login" href="/account/" aria-label="Inloggen op je zakelijke klantaccount">
-            <Icon name="user" size={17} />
-            <span>Klantlogin</span>
+          <a className="header-login" href="/account/" aria-label="Klantlogin" title="Klantlogin">
+            <Icon name="user" size={18} />
           </a>
           <Button href="/samplebox/" size="sm" className="header-cta">Samplebox aanvragen</Button>
           <button
             className="menu-btn"
             id="menu-toggle"
             type="button"
+            aria-label={menuOpen ? 'Menu sluiten' : 'Menu openen'}
+            title={menuOpen ? 'Menu sluiten' : 'Menu openen'}
             aria-expanded={menuOpen}
             aria-controls="mega-menu"
             onClick={onToggleMenu}
           >
-            <span className="menu-btn-label">{menuOpen ? 'Sluit' : 'Menu'}</span>
             <span className="menu-btn-icon" aria-hidden="true"><i /><i /><i /></span>
           </button>
         </div>

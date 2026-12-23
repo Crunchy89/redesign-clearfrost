@@ -2044,3 +2044,146 @@ body::after {
   .cf-cover { --cf-card: min(76vw, 300px); }
   .cf-slide .pcard-body { padding: 18px 18px 20px; }
 }
+
+/* ==========================================================================
+   Button layer — one pill outline button for the whole site
+   Every variant shares the filter-chip look: full pill shape, thin gold
+   hairline, dark glass face and light uppercase label. Primary adds the gold
+   crystal mark. The magnetic pull, sheen sweep and hover glow from the
+   layers above stay as they are.
+   ========================================================================== */
+:root { --btn-radius: 999px; --btn-h: 48px; }
+
+/* shared pill for primary, ghost and outline-light */
+.btn.btn-primary,
+.btn.btn-ghost,
+.btn.btn-outline-light,
+.btn.btn-primary:hover,
+.btn.btn-ghost:hover,
+.btn.btn-outline-light:hover,
+.btn.btn-primary:focus-visible,
+.btn.btn-ghost:focus-visible,
+.btn.btn-outline-light:focus-visible {
+  padding: 13px 26px;
+  border: 1px solid rgba(214, 184, 122, .5);
+  border-radius: var(--btn-radius);
+  background-color: #1d1913;
+  background-image: linear-gradient(180deg, rgba(255, 246, 226, .07) 0%, rgba(255, 246, 226, 0) 60%);
+  color: #f4ecdc;
+  box-shadow: none;
+}
+.btn.btn-primary:hover,
+.btn.btn-ghost:hover,
+.btn.btn-outline-light:hover,
+.btn.btn-primary:focus-visible,
+.btn.btn-ghost:focus-visible,
+.btn.btn-outline-light:focus-visible {
+  border-color: rgba(240, 216, 168, .95);
+  background-color: #3d2f1a;
+  background-image: linear-gradient(180deg, rgba(255, 238, 200, .16) 0%, rgba(255, 238, 200, 0) 60%);
+  color: #fff6e3;
+}
+.btn.btn-primary.btn-sm,
+.btn.btn-ghost.btn-sm,
+.btn.btn-outline-light.btn-sm { padding: 10px 20px; }
+.mega-cta .btn.btn-primary,
+.mega-cta .btn.btn-primary:hover { padding: 12px 20px; background-position: 0 0; }
+
+/* the old face layers are not used anymore; only the sheen stays */
+.btn.btn-primary::before,
+.btn.btn-ghost::before,
+.btn.btn-outline-light::before { display: none; }
+
+/* soft rest shadow, gold glow on hover */
+.btn.btn-primary:not(:hover):not(:focus-visible),
+.btn.btn-ghost:not(:hover):not(:focus-visible),
+.btn.btn-outline-light:not(:hover):not(:focus-visible) { box-shadow: 0 8px 22px -16px rgba(0, 0, 0, .6); }
+[data-theme="dark"] .btn.btn-primary:hover,
+[data-theme="dark"] .btn.btn-ghost:hover { box-shadow: 0 18px 40px -12px rgba(214, 184, 122, .5), 0 0 0 1px rgba(255, 246, 224, .22); }
+[data-theme="light"] .btn.btn-primary:hover,
+[data-theme="light"] .btn.btn-ghost:hover { box-shadow: 0 18px 36px -12px rgba(138, 106, 42, .45), 0 0 0 1px rgba(255, 250, 235, .35); }
+
+/* crystal mark: gold four-point gem before the label, turns on hover */
+.btn-gem {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  background: var(--accent);
+  clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+  transition: transform .5s var(--ease), background-color .25s ease;
+}
+.btn-primary:hover .btn-gem,
+.btn-primary:focus-visible .btn-gem { transform: rotate(90deg) scale(1.15); background: #f6e6c4; }
+
+/* ==========================================================================
+   Header controls — icon only, no frame, soft gold disc on hover
+   Theme toggle, klantlogin and menu keep their icon; the labels and the
+   bordered boxes are gone.
+   ========================================================================== */
+.site-header .icon-btn,
+.site-header .menu-btn,
+.site-header .header-login,
+.site-header:not(.is-scrolled) .icon-btn,
+.site-header:not(.is-scrolled) .menu-btn,
+.site-header:not(.is-scrolled) .header-login,
+[data-theme="light"] .site-header:not(.is-scrolled) .icon-btn,
+[data-theme="light"] .site-header:not(.is-scrolled) .menu-btn,
+[data-theme="light"] .site-header:not(.is-scrolled) .header-login {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  gap: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+}
+.site-header .icon-btn,
+.site-header .header-login { display: inline-grid; place-items: center; }
+.site-header .menu-btn { align-items: center; justify-content: center; }
+.site-header .header-login svg { color: inherit; }
+.header-actions { gap: 6px; }
+
+.site-header .icon-btn:hover,
+.site-header .menu-btn:hover,
+.site-header .menu-btn[aria-expanded="true"],
+.site-header .header-login:hover,
+.site-header:not(.is-scrolled) .icon-btn:hover,
+.site-header:not(.is-scrolled) .menu-btn:hover,
+.site-header:not(.is-scrolled) .menu-btn[aria-expanded="true"],
+.site-header:not(.is-scrolled) .header-login:hover,
+[data-theme="light"] .site-header:not(.is-scrolled) .icon-btn:hover,
+[data-theme="light"] .site-header:not(.is-scrolled) .menu-btn:hover,
+[data-theme="light"] .site-header:not(.is-scrolled) .header-login:hover {
+  border: 0;
+  background: rgba(214, 184, 122, .12);
+  color: var(--accent);
+}
+
+/* mega menu close: bare icon, same soft gold disc as the header controls */
+.mega-close {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  transition: color .2s, background-color .2s;
+}
+.mega-close:hover {
+  border: 0;
+  background: rgba(214, 184, 122, .12);
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Mobile mega menu — column titles centred between two rules, CTA stacked
+   ========================================================================== */
+@media (max-width: 600px) {
+  .mega-col h3 { justify-content: center; gap: 12px; }
+  .mega-col h3::before { content: ""; height: 1px; flex: 1 1 0; min-width: 12px; background: var(--line); }
+  .mega-col h3::after { flex: 1 1 0; min-width: 12px; }
+  .mega-cta {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+    gap: 8px;
+  }
+  .mega-cta .btn { width: 100%; }
+}

@@ -27,11 +27,15 @@ export default function Button({
   onClick,
   ...rest
 }) {
-  const classes = ['btn', variantClass(variant), icon ? 'has-ico' : '', size === 'sm' ? 'btn-sm' : '', className]
+  const vClass = variantClass(variant);
+  const classes = ['btn', vClass, icon ? 'has-ico' : '', size === 'sm' ? 'btn-sm' : '', className]
     .filter(Boolean)
     .join(' ');
+  // Primary buttons carry the crystal mark to the left of the label.
+  const gem = vClass === 'btn-primary' && !icon;
   const content = (
     <>
+      {gem ? <span className="btn-gem" aria-hidden="true" /> : null}
       {icon ? <span className="btn-ico" aria-hidden="true"><Icon name={icon} size={16} /></span> : null}
       {children}
     </>
