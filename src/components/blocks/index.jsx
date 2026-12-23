@@ -87,7 +87,6 @@ export function CardsBlock(b) {
                         <div className="honey-body">
                           <h3>{item.title}</h3>
                           {item.text ? <p>{item.text}</p> : null}
-                          {item.href ? <span className="honey-more">{item.linkLabel || 'Meer bekijken'}</span> : null}
                         </div>
                       </div>
                     </div>
