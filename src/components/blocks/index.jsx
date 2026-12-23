@@ -83,8 +83,8 @@ export function CardsBlock(b) {
                         <div className="honey-media">
                           <img src={item.image} alt={item.alt || item.title} loading="lazy" width="600" height="375" />
                         </div>
-                        {item.tag ? <span className="honey-tag">{item.tag}</span> : null}
                         <div className="honey-body">
+                          {item.tag ? <span className="honey-tag">{item.tag}</span> : null}
                           <h3>{item.title}</h3>
                           {item.text ? <p>{item.text}</p> : null}
                         </div>
@@ -434,7 +434,7 @@ export function CtaBlock(b) {
           </div>
           {b.image ? (
             <div className="cta-media">
-              <img src={b.image} alt={b.alt || ''} loading="lazy" width="800" height="600" />
+              <img src={b.image} alt={b.alt || ''} decoding="async" width="800" height="600" />
             </div>
           ) : null}
         </div>

@@ -90,7 +90,7 @@ function HomeHero() {
         <p className="lead">Directioneel gevroren, nauwkeurig afgewerkt en gekoeld geleverd in Nederland en België.</p>
         <div className="hero-actions">
           <Button href="#/ice">Bekijk assortiment</Button>
-          <Button href="#/samplebox" variant="outline">Samplebox aanvragen</Button>
+          <Button href="#/proces" variant="outline">Bekijk het proces</Button>
         </div>
       </div>
     </section>
@@ -139,7 +139,7 @@ function PhotoBreak() {
           <FeatureList items={EDITORIAL_FEATURES} />
         </div>
         <figure className="film-frame editorial-frame reveal">
-          <img src={A.iceCover} alt="Kristalheldere ijsvormen klaar voor een verfijnde serve" loading="lazy" width="1200" height="800" />
+          <img src={A.glass} alt="Kristalhelder ijsblok in een cocktailglas" loading="lazy" width="1200" height="800" />
           <figcaption><span>Clearfrost</span> IJs dat de drank laat stralen</figcaption>
         </figure>
       </div>
@@ -211,10 +211,13 @@ function Partners() {
     <section className="section section-tight">
       <div className="container">
         <div className="partner-band reveal">
-          <div>
+          <div className="partner-copy">
             <p className="eyebrow">Partners</p>
             <h2 className="display">Ontworpen voor <em>professionals</em></h2>
             <p className="lead">Voor professionals die presentatie net zo serieus nemen als smaak. Van cocktailbar en restaurant tot hotel en event: we leveren ijs dat past bij de serve en de werkwijze achter de bar.</p>
+            <div className="hero-actions">
+              <Button href="#/over-ons" variant="ghost">Over Clearfrost</Button>
+            </div>
           </div>
           <div className="partner-tags">
             {PARTNERS.map((partner) => (
@@ -223,7 +226,6 @@ function Partners() {
                 <span>{partner.label}</span>
               </div>
             ))}
-            <Button href="#/over-ons" variant="ghost">Over Clearfrost</Button>
           </div>
         </div>
       </div>
@@ -241,9 +243,8 @@ function HomeContact() {
             <h2 className="display">Direct in <em>contact</em>.</h2>
             <p>Bel, mail of stuur een WhatsApp-bericht. We reageren meestal binnen één werkdag.</p>
             <div className="hero-actions">
-              <Button href="tel:+31852502005" icon="phone" className="btn-icon-only" aria-label="Bel Clearfrost: 085 250 2005" title="Bel 085 250 2005" />
-              <Button href="mailto:info@clearfrost.nl" variant="ghost" icon="mail" className="btn-icon-only" aria-label="Mail info@clearfrost.nl" title="info@clearfrost.nl" />
-              <Button href="https://wa.me/31852502005" variant="ghost" icon="whatsapp" className="btn-icon-only" aria-label="WhatsApp Clearfrost" title="WhatsApp" />
+              <Button href="#/contact">Contact opnemen</Button>
+              <Button href="#/samplebox" variant="ghost">Samplebox aanvragen</Button>
             </div>
           </div>
           <div className="contact-stack reveal">

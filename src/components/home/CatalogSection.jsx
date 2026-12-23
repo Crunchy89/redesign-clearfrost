@@ -17,7 +17,7 @@ export default function CatalogSection() {
   return (
     <section className="section" id="assortiment">
       <div className="container">
-        <header className="section-head reveal">
+        <header className="section-head center reveal">
           <p className="eyebrow">Assortiment</p>
           <h2 className="display">Ons <em>assortiment</em></h2>
           <p className="lead">Tien ijsvormen voor elke serve, maat en presentatie. Draai door de reeks.</p>
